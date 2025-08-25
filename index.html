@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Тёплый Хлеб — Пекарня</title>
+  <link rel="stylesheet" href="./styles.css"/>
+</head>
+<body>
+  <header class="header">
+    <div class="container head-inner">
+      <div class="brand">
+        <img src="./images/logo.svg" alt="Логотип" class="logo" width="24" height="24"/>
+        <span>Тёплый Хлеб</span>
+      </div>
+      <nav class="nav">
+        <a href="#menu">Меню</a>
+        <a href="#about">О нас</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+      <button id="cartButton" class="cart-btn" aria-label="Открыть корзину">
+        🧺 <span id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-text">
+        <h1>Свежая выпечка к вашему столу</h1>
+        <p>Каждое утро — ароматный хлеб, слоёные круассаны, пироги, кексы и корзинки из лучших ингредиентов.</p>
+        <a href="#menu" class="btn">Сделать предзаказ</a>
+      </div>
+      <div class="hero-img" role="img" aria-label="Ассортимент выпечки"></div>
+    </section>
+
+    <section id="menu" class="container">
+      <h2>Меню</h2>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-cat="all" role="tab">Все</button>
+        <button class="tab" data-cat="bread" role="tab">Хлеб</button>
+        <button class="tab" data-cat="croissants" role="tab">Круассаны</button>
+        <button class="tab" data-cat="cakes" role="tab">Торты</button>
+        <button class="tab" data-cat="pies" role="tab">Пироги</button>
+        <button class="tab" data-cat="cupcakes" role="tab">Кексы</button>
+        <button class="tab" data-cat="tarts" role="tab">Корзинки</button>
+      </div>
+      <div id="productGrid" class="grid" aria-live="polite"></div>
+    </section>
+
+    <section id="about" class="container about">
+      <h2>О нас</h2>
+      <p>Мы — ремесленная пекарня с любовью к простым и качественным продуктам. Печём малыми партиями, используем закваски и натуральное сливочное масло.</p>
+    </section>
+
+    <section id="contact" class="container contact">
+      <h2>Контакты</h2>
+      <div class="contact-grid">
+        <div>
+          <h3>Адрес</h3>
+          <p>ул. Примерная, 12<br/>Ежедневно 08:00–20:00</p>
+          <h3>Телефон</h3>
+          <p><a href="tel:+10000000000">+1 000 000 0000</a></p>
+          <h3>Соцсети</h3>
+          <p><a href="#" aria-label="Instagram">Instagram</a> · <a href="#" aria-label="Telegram">Telegram</a></p>
+        </div>
+        <iframe title="Карта" class="map" src="https://www.openstreetmap.org/export/embed.html?bbox=37.617%2C55.75%2C37.62%2C55.76&layer=mapnik"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>© 2025 Тёплый Хлеб</span>
+      <a href="#" class="link">Политика конфиденциальности</a>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <aside id="cartDrawer" class="drawer" aria-hidden="true" aria-labelledby="cartTitle" role="dialog">
+    <div class="drawer-inner">
+      <div class="drawer-head">
+        <h3 id="cartTitle">Корзина</h3>
+        <button id="closeDrawer" class="icon-btn" aria-label="Закрыть">✕</button>
+      </div>
+      <div id="cartItems" class="drawer-body"></div>
+      <div class="drawer-foot">
+        <div class="total">
+          Итого: <span id="cartTotal">0₽</span>
+        </div>
+        <button id="checkoutBtn" class="btn primary">Оформить</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="checkoutTitle">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <h3 id="checkoutTitle">Предзаказ</h3>
+        <button id="closeModal" class="icon-btn" aria-label="Закрыть">✕</button>
+      </div>
+      <form id="checkoutForm" class="form">
+        <label>Имя
+          <input type="text" name="name" required placeholder="Как к вам обращаться"/>
+        </label>
+        <label>Телефон
+          <input type="tel" name="phone" required placeholder="+7..."/>
+        </label>
+        <label>Время самовывоза
+          <input type="datetime-local" name="pickup" required/>
+        </label>
+        <label>Комментарий
+          <textarea name="comment" placeholder="Например: без сахара, к 10:30"></textarea>
+        </label>
+        <button type="submit" class="btn primary full">Подтвердить заказ</button>
+        <p class="hint">Оплата при получении. После подтверждения менеджер свяжется с вами.</p>
+      </form>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
